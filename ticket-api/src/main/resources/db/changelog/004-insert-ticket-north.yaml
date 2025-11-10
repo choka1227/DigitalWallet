@@ -1,0 +1,44 @@
+databaseChangeLog:
+  - changeSet:
+      id: 4
+      author: system
+      changes:
+        # 台北故宮博物院票種
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "taipei-general" }
+              - column: { name: ticket_name, value: "一般票" }
+              - column: { name: price, valueNumeric: 350 }
+              - column: { name: description, value: "適用於一般民眾" }
+              - column: { name: requires_verification, valueBoolean: false }
+              - column: { name: museum_id, value: "taipei-museum" }
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "taipei-student" }
+              - column: { name: ticket_name, value: "學生票" }
+              - column: { name: price, valueNumeric: 150 }
+              - column: { name: description, value: "適用於12~22歲" }
+              - column: { name: requires_verification, valueBoolean: true }
+              - column: { name: museum_id, value: "taipei-museum" }
+
+        # 新北市立黃金博物館票種
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "ntpc-general" }
+              - column: { name: ticket_name, value: "一般票" }
+              - column: { name: price, valueNumeric: 80 }
+              - column: { name: description, value: "適用於一般民眾" }
+              - column: { name: requires_verification, valueBoolean: false }
+              - column: { name: museum_id, value: "ntpc-museum" }
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "ntpc-discount" }
+              - column: { name: ticket_name, value: "優待票" }
+              - column: { name: price, valueNumeric: 40 }
+              - column: { name: description, value: "適用於北部市民" }
+              - column: { name: requires_verification, valueBoolean: true }
+              - column: { name: museum_id, value: "ntpc-museum" }

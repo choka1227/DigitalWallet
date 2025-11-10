@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 7
+      author: system
+      changes:
+        # 花蓮石雕博物館票種
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "hualien-general" }
+              - column: { name: ticket_name, value: "一般票" }
+              - column: { name: price, valueNumeric: 30 }
+              - column: { name: description, value: "適用於一般民眾" }
+              - column: { name: requires_verification, valueBoolean: false }
+              - column: { name: museum_id, value: "hualien-museum" }
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "hualien-group" }
+              - column: { name: ticket_name, value: "優待票" }
+              - column: { name: price, valueNumeric: 20 }
+              - column: { name: description, value: "適用於東部市民" }
+              - column: { name: requires_verification, valueBoolean: true }
+              - column: { name: museum_id, value: "hualien-museum" }

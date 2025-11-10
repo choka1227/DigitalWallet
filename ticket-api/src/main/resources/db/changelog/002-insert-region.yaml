@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: system
+      changes:
+        - insert:
+            tableName: region
+            columns:
+              - column: { name: region_id, value: "north" }
+              - column: { name: region_name, value: "北部博物館" }
+        - insert:
+            tableName: region
+            columns:
+              - column: { name: region_id, value: "central" }
+              - column: { name: region_name, value: "中部博物館" }
+        - insert:
+            tableName: region
+            columns:
+              - column: { name: region_id, value: "south" }
+              - column: { name: region_name, value: "南部博物館" }
+        - insert:
+            tableName: region
+            columns:
+              - column: { name: region_id, value: "east" }
+              - column: { name: region_name, value: "東部博物館" }

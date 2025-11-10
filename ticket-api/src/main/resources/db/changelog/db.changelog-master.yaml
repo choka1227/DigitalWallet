@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - include:
+      file: classpath:/db/changelog/001-create-tables.yaml
+  - include:
+      file: classpath:/db/changelog/002-insert-region.yaml
+  - include:
+      file: classpath:/db/changelog/003-insert-museum.yaml
+  - include:
+      file: classpath:/db/changelog/004-insert-ticket-north.yaml
+  - include:
+      file: classpath:/db/changelog/005-insert-ticket-central.yaml
+  - include:
+      file: classpath:/db/changelog/006-insert-ticket-south.yaml
+  - include:
+      file: classpath:/db/changelog/007-insert-ticket-east.yaml

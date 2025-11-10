@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: ticket-api
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE # 使用記憶體型 H2 DB
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true # 啟用 H2 Console (方便瀏覽)
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: none # 完全由 Liquibase 管理 schema
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+        implicit-strategy: org.hibernate.boot.model.naming.ImplicitNamingStrategyLegacyJpaImpl
+    show-sql: true # 顯示 SQL 語句 (開發環境)
+    properties:
+      hibernate:
+        format_sql: true # 格式化 SQL 輸出
+        dialect: org.hibernate.dialect.H2Dialect
+        use_sql_comments: true # 顯示 SQL 註解
+        globally_quoted_identifiers: false # 不使用引號包圍識別符
+        auto_quote_keyword: false # 不自動引用關鍵字
+  liquibase:
+    change-log: classpath:/db/changelog/db.changelog-master.yaml # 指向主 changelog
+
+# 日誌設定
+logging:
+  level:
+    com.iisi.ticket_api: DEBUG # 應用程式日誌層級
+    org.hibernate.SQL: DEBUG # Hibernate SQL 日誌
+    org.springframework.web: DEBUG # Spring Web 日誌
+
+# 政府錢包 API 設定
+wallet:
+  api:
+    base-url: https://issuer-sandbox.wallet.gov.tw
+    access-token: <API-Token>
+
+# 政府錢包驗證 API 設定
+verification:
+  api:
+    base-url: https://verifier-sandbox.wallet.gov.tw
+    access-token: <API-Token>

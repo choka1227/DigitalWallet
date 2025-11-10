@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 6
+      author: system
+      changes:
+        # 台南國立台灣歷史博物館票種
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "tainan-general" }
+              - column: { name: ticket_name, value: "一般票" }
+              - column: { name: price, valueNumeric: 100 }
+              - column: { name: description, value: "適用於一般民眾" }
+              - column: { name: requires_verification, valueBoolean: false }
+              - column: { name: museum_id, value: "tainan-museum" }
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "tainan-senior" }
+              - column: { name: ticket_name, value: "敬老票" }
+              - column: { name: price, valueNumeric: 50 }
+              - column: { name: description, value: "適用於65歲以上長者" }
+              - column: { name: requires_verification, valueBoolean: true }
+              - column: { name: museum_id, value: "tainan-museum" }

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 5
+      author: system
+      changes:
+        # 台中科學博物館票種
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "taichung-general" }
+              - column: { name: ticket_name, value: "一般票" }
+              - column: { name: price, valueNumeric: 100 }
+              - column: { name: description, value: "適用於一般民眾" }
+              - column: { name: requires_verification, valueBoolean: false }
+              - column: { name: museum_id, value: "taichung-museum" }
+        - insert:
+            tableName: ticket
+            columns:
+              - column: { name: ticket_id, value: "taichung-child" }
+              - column: { name: ticket_name, value: "兒童票" }
+              - column: { name: price, valueNumeric: 70 }
+              - column: { name: description, value: "適用於6-12歲兒童" }
+              - column: { name: requires_verification, valueBoolean: true }
+              - column: { name: museum_id, value: "taichung-museum" }

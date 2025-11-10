@@ -1,0 +1,118 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: system
+      changes:
+        # region 表
+        - createTable:
+            tableName: region
+            columns:
+              - column:
+                  name: region_id
+                  type: VARCHAR(20)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: region_name
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+
+        # museum 表
+        - createTable:
+            tableName: museum
+            columns:
+              - column:
+                  name: museum_id
+                  type: VARCHAR(50)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: museum_name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: region_id
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: museum
+            baseColumnNames: region_id
+            referencedTableName: region
+            referencedColumnNames: region_id
+            constraintName: fk_museum_region
+
+        # ticket 表
+        - createTable:
+            tableName: ticket
+            columns:
+              - column:
+                  name: ticket_id
+                  type: VARCHAR(50)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: ticket_name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: price
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: description
+                  type: VARCHAR(255)
+              - column:
+                  name: number
+                  type: INT
+                  defaultValueNumeric: 0
+              - column:
+                  name: requires_verification
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+              - column:
+                  name: museum_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            baseTableName: ticket
+            baseColumnNames: museum_id
+            referencedTableName: museum
+            referencedColumnNames: museum_id
+            constraintName: fk_ticket_museum
+
+        # identity_verification 表
+        - createTable:
+            tableName: identity_verification
+            columns:
+              - column:
+                  name: idNumber
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: birthDate
+                  type: DATE
+                  constraints:
+                    nullable: false
+              - column:
+                  name: transaction_id
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+        - addPrimaryKey:
+            tableName: identity_verification
+            columnNames: idNumber, birthDate
+            constraintName: pk_identity_verification
+        - addUniqueConstraint:
+            tableName: identity_verification
+            columnNames: transaction_id
+            constraintName: uq_identity_verification_transactionId

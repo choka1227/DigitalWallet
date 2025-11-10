@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 3
+      author: system
+      changes:
+        - insert:
+            tableName: museum
+            columns:
+              - column: { name: museum_id, value: "taipei-museum" }
+              - column: { name: museum_name, value: "台北故宮博物院" }
+              - column: { name: region_id, value: "north" }
+        - insert:
+            tableName: museum
+            columns:
+              - column: { name: museum_id, value: "ntpc-museum" }
+              - column: { name: museum_name, value: "新北市立黃金博物館" }
+              - column: { name: region_id, value: "north" }
+        - insert:
+            tableName: museum
+            columns:
+              - column: { name: museum_id, value: "taichung-museum" }
+              - column: { name: museum_name, value: "台中科學博物館" }
+              - column: { name: region_id, value: "central" }
+        - insert:
+            tableName: museum
+            columns:
+              - column: { name: museum_id, value: "tainan-museum" }
+              - column: { name: museum_name, value: "台南國立台灣歷史博物館" }
+              - column: { name: region_id, value: "south" }
+        - insert:
+            tableName: museum
+            columns:
+              - column: { name: museum_id, value: "hualien-museum" }
+              - column: { name: museum_name, value: "花蓮石雕博物館" }
+              - column: { name: region_id, value: "east" }
